@@ -1,7 +1,7 @@
 {
   "format": 1,
   "instance": "InnovaCoeur",
-  "genere_le": "2026-11-22",
+  "genere_le": "2026-12-11",
   "protocoles": [
     {
       "id": "bonfire",
@@ -291,6 +291,55 @@
         ]
       },
       "maj": "2026-11-22"
+    },
+    {
+      "id": "gen3phit-hf",
+      "pole": "ic",
+      "modules": [
+        "patient"
+      ],
+      "valeurs": {
+        "nom": "Gen3PHIT-HF",
+        "titre": "RCT trial to assess efficacy and safety of a single intracoronary infusion of umiposgene parvec gene therapy in adults with non ischaemic heart failure, NYHA 3 et LVEF < 33%",
+        "promoteur": "Bayer",
+        "phase": "III",
+        "statut": "à venir",
+        "pathologie_1": "Insuffisance cardiaque",
+        "thematique": "ICFER",
+        "intervention": "Umiposgene parvec vs placebo",
+        "design": "Randomisé 1:1 en parallèle multicentrique",
+        "inclusion_1": "> 18 ans",
+        "inclusion_2": "IC NYHA 3 avec décompensation cardiaque dans les 1 à 12 mois précédents.",
+        "inclusion_3": "FEVG < ou = à 35% par ETT (validation corelab)",
+        "inclusion_4": "Nt pro BNP >= 400 en rythme sinusal ou >= 1200ng/L en FA",
+        "inclusion_5": "Méthode contraceptive barrière (préservatif masculin ou féminin pour un minimum de 6 mois après l'administration du traitement + méthode contraceptive",
+        "rythme_visites": "Day 1 Week 1 4 8 12 24 36 52 76",
+        "details_pratiques": "Day 1 Week 1 4 8 12 24 36 52 76 (en gros 1 par mois pendant  3 mois puis tous les 3 mois)",
+        "age_min": 18,
+        "fevg_max": 35,
+        "ntprobnp_min": 400
+      },
+      "contacts": {
+        "investigateur": {
+          "nom": "David STEVANT",
+          "mssante": "david.stevant@chu-nantes.mssante.fr"
+        },
+        "arc": [
+          {
+            "nom": "Patricia CHARPENTIER",
+            "email": "patricia.charpentier@chu-nantes.fr"
+          },
+          {
+            "nom": "Karine MAUGENDRE",
+            "email": "karine.maugendre@chu-nantes.fr"
+          },
+          {
+            "nom": "Océane SALOMON",
+            "email": "oceane.salomon@chu-nantes.fr"
+          }
+        ]
+      },
+      "maj": "2026-12-11"
     },
     {
       "id": "fortitude",
