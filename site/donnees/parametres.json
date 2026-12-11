@@ -860,14 +860,13 @@
     "a_lire": "Textes d'InnovaCoeur v2, repris mot pour mot, sauf les mentions de l'établissement, retirées (règle 3 ; détail dans docs/CHANGELOG.md, version 0.4.0).",
     "patient": {
       "titre": "InnovaCœur",
-      "accroche": "Innover, c'est aussi notre cœur de métier.",
+      "accroche": "Innovons ensemble : avec vous, pour tous.",
       "sous_titre": [
-        "Avançons ensemble : avec vous, pour tous.",
-        "Participer à l'innovation et la recherche médicale : pourquoi pas vous ?"
+        "La recherche médicale : pourquoi pas vous ?"
       ],
       "bandeau": "Cardiologie",
       "edito_titre": "Pourquoi participer à la recherche clinique ?",
-      "edito_texte": "La recherche clinique, c'est ce qui permet aux traitements de demain d'exister. Chaque patient qui y participe contribue à faire avancer la médecine pour tous.",
+      "edito_texte": "La recherche clinique permet aux traitements de demain d'exister. Chaque patient contribue à faire avancer la médecine pour tous.",
       "benefices": [
         {
           "emoji": "🔬",
@@ -887,7 +886,7 @@
         {
           "emoji": "🛡️",
           "titre": "Un cadre sécurisé",
-          "texte": "Chaque étude suit un protocole rigoureux, approuvé par un comité d'éthique, pour garantir votre sécurité."
+          "texte": "Chaque étude suit un protocole rigoureux, approuvé par un comité d'éthique, pour garantir votre sécurité. Notre priorité reste votre santé !"
         }
       ],
       "temoignages": [
@@ -917,8 +916,7 @@
       "aucun_resultat_conseil": "N'hésitez pas à en parler à votre cardiologue lors de votre prochaine consultation.",
       "bouton_recommencer": "Recommencer le test",
       "pied_de_page": [
-        "InnovaCoeur — Outil d'information sur les essais cliniques en cardiologie",
-        "Service de Cardiologie — Unité de Recherche Clinique"
+        "InnovaCoeur — Outil d'information sur les essais cliniques. Centre d'Investigation Clinique"
       ],
       "avertissement": "Cet outil est fourni à titre informatif. L'éligibilité définitive sera confirmée par votre cardiologue et l'équipe de recherche.",
       "conclusion": "Devenez InnovActeur !",
@@ -926,8 +924,8 @@
       "mascotte_accueil": "Bonjour, je suis là pour vous guider !",
       "mascotte_etape1": "Vous vous retrouvez dans une des situations suivantes ?",
       "mascotte_etape2": "Pour mieux vous connaître (aucune donnée personnelle ne sera sauvegardée)",
-      "mascotte_resultats": "Super ! Des études en cours pourraient vous concerner !",
-      "mascotte_aucun": "Ce n'est pas grave ! Nous resterons vigilants, des protocoles à venir pourraient vous concerner prochainement. Merci d'avoir participé !"
+      "mascotte_resultats": "Excellent ! Des protocoles en cours pourraient vous concerner !",
+      "mascotte_aucun": "Ce n'est pas grave ! Nous resterons vigilants, de nouveaux protocoles pourraient vous concerner prochainement. Merci d'avoir participé !"
     },
     "email_patient": {
       "objet": "InnovaCoeur — Demande d'information — Protocole {protocole}",
