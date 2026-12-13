@@ -12,12 +12,31 @@
    * « bloquant » : la publication est impossible tant que ce n'est pas corrigé.
    * « avertissement » : à regarder, mais la publication reste possible.
    */
+  /** Messages « personne en double dans l'annuaire » (avec les numéros de ligne Excel). */
+  function doublonsAnnuaire(annuaire) {
+    const sansTitre = (t) => N.texteSimple(t).replace(/^(dr|pr|docteur|professeur)\.?\s+/, '');
+    const messages = [];
+    const vus = [];
+    for (const p of annuaire || []) {
+      const nom = sansTitre(p.nom), prenom = sansTitre(p.prenom);
+      if (!nom) continue;
+      const autre = vus.find((q) => q.nom === nom && (q.prenom === prenom || !q.prenom || !prenom));
+      const ligne = (x) => (x.p.ligne ? 'ligne ' + x.p.ligne : '?');
+      if (autre) messages.push('Personne en double dans l\'annuaire : « ' + (autre.p.nom_affiche || '') + ' » (' + ligne(autre) + ') et « ' + (p.nom_affiche || '') + ' » (' + ligne({ p }) + '). Vider les cases de la ligne en trop, puis rechoisir la personne dans les études concernées.');
+      vus.push({ nom, prenom, p });
+    }
+    return messages;
+  }
+
   function controler(lu, parametres) {
     const resultat = [];
     const ajouter = (gravite, etude, message) => resultat.push({ gravite, etude, message });
     const champs = InnovaCare.schema.champsFiche(parametres);
     const listes = InnovaCare.gabarit.listesDeValeurs(parametres);
     const nomsAnnuaire = new Set(lu.annuaire.map((p) => N.texteSimple(p.nom_affiche)));
+    // Doublons de l'annuaire : même prénom et NOM (sans accents ni majuscules), ou même NOM quand l'une
+    // des deux lignes n'a pas de prénom (« Dr PLESSIS » face à « Julien PLESSIS »).
+    for (const d of doublonsAnnuaire(lu.annuaire)) ajouter('avertissement', 'Annuaire', d);
 
     for (const a of lu.anomalies) {
       ajouter(a.type === 'libelle_inconnu' ? 'avertissement' : 'bloquant', a.onglet, a.message + ' Utilisez l\'outil Paramètres pour remettre l\'Excel à jour.');
@@ -119,5 +138,5 @@
     return new TextDecoder().decode(Uint8Array.from(binaire, (c) => c.charCodeAt(0)));
   }
 
-  InnovaCare.publication = { controler, comparer, champsModifies, dater, messageCommit, enBase64, depuisBase64 };
+  InnovaCare.publication = { doublonsAnnuaire, controler, comparer, champsModifies, dater, messageCommit, enBase64, depuisBase64 };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

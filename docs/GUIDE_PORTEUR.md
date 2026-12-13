@@ -189,6 +189,20 @@ Je n'ai plus besoin d'intervenir pour ces changements.
   (et son adresse dans « MSSanté » si elle ne suit pas le format habituel).
 - **Ajouter une étude** : première colonne libre de l'onglet du pôle (voir l'onglet Lisez-moi).
 
+- **Retirer une personne de l'annuaire** (par exemple un doublon) : clic droit sur le numéro de la ligne →
+  « Supprimer » (permis depuis le 13/12, après un « Enregistrer dans l'Excel ») ; ou, plus simplement,
+  sélectionner ses cases et appuyer sur **Suppr** : une ligne vide est ignorée. Puis rechoisir la bonne
+  personne dans les études qui pointaient vers elle (le Publieur les signale). Le Publieur et l'outil
+  interne (onglet Mémos → « À compléter ») signalent les personnes en double.
+- **Une étude se termine** : changer seulement sa ligne « Statut » (« clos aux inclusions (suivi) » ou
+  « terminé »). Toute la colonne se grise aussitôt ; elle n'est plus proposée ni publiée. Au prochain
+  « Enregistrer dans l'Excel » (outil Paramètres), elle est rangée à droite de son onglet. Il n'y a plus
+  d'onglet « études terminées » : une étude reste dans son pôle (cahier des charges, § 5).
+- **Le « Rapport de migration » n'est pas revérifié** : c'est une liste de tâches écrite une seule fois,
+  au moment de la migration. Cocher « Fait ? » au fur et à mesure, puis **supprimer l'onglet** quand tout
+  est traité. Les contrôles refaits à chaque ouverture sont dans le Publieur, l'onglet Mémos de l'outil
+  interne (« À compléter ») et le ticket de newsletter (« Contrôles »).
+
 ## 9. Ce qui est publié, et ce qui ne l'est jamais
 
 - **Publié** (fichier `site/donnees/protocoles.json`, visible par tous) : les études affichées aux
@@ -268,8 +282,9 @@ mémo, on la corrige dans l'Excel.
 Adresse : `https://david-stevant.github.io/InnovaCare/` (site encore **discret** : bandeau de test,
 non référencé ; ne pas diffuser avant l'avis de la DRCI).
 
-- **Accueil** : deux entrées, « Je suis médecin » (InnovAction) et « Je suis patient » (InnovActeur,
-  « bientôt disponible »). L'outil interne n'y est jamais lié.
+- **Accueil** : trois entrées — médecins libéraux (InnovAction), médecins du service (mémos des études)
+  et patients (InnovActeur). Libellés réglables : outil Paramètres → « Publication » → « Accueil :
+  entrée… ». L'outil interne n'y est jamais lié.
 - **InnovAction** (`…/innovaction/`) : les études publiées pour les libéraux (« Afficher aux médecins
   libéraux » = oui dans l'Excel) et au statut « ouvert ».
   - tuiles par pathologie, recherche plein texte ;

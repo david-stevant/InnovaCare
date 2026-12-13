@@ -23,6 +23,7 @@
 
   let P = DEPART;
   let cat = null;               // résultat de IC.catalogue.preparer
+  let annuaireLu = [];          // annuaire de l'Excel (pour signaler les doublons)
   const etat = { texte: '', pole: '', pathologie: '', arc: '', statuts: [], masquees: false, vue: 'cartes', tri: 'nom', sens: 'asc' };
   let statutsParDefautPoses = false;
   const E = IC.eligibilite;
@@ -80,6 +81,7 @@
         return;
       }
       cat = IC.catalogue.preparer(lu, P);
+      annuaireLu = lu.annuaire;
       const heure = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
       $('etat').textContent = '« ' + fichier.name + ' » lu à ' + heure + ' : ' + cat.etudes.length + ' études.'
         + (lus.parametres ? '' : ' (Réglages de départ de l\'outil : cet Excel ne contient pas encore les siens.)');
@@ -441,9 +443,11 @@
     const manques = IC.memos.aCompleter(memoCourant);
     const zone = $('memo-a-completer');
     zone.textContent = '';
-    if (manques.length) {
-      const d = el('details', { className: 'a-completer carte' }, el('summary', null, 'À compléter dans l\'Excel (' + manques.length + ')'));
-      d.appendChild(el('ul', null, ...manques.map((x) => el('li', null, x.nom + ' (' + x.section + ') : ' + x.manque.join(' et ') + ' manquant'))));
+    const doublons = IC.publication.doublonsAnnuaire(annuaireLu);
+    if (manques.length || doublons.length) {
+      const d = el('details', { className: 'a-completer carte' }, el('summary', null, 'À compléter dans l\'Excel (' + (manques.length + doublons.length) + ')'));
+      d.appendChild(el('ul', null, ...manques.map((x) => el('li', null, x.nom + ' (' + x.section + ') : ' + x.manque.join(' et ') + ' manquant')),
+        ...doublons.map((m) => el('li', null, m))));
       zone.appendChild(d);
     }
     $('message-memo').textContent = '';

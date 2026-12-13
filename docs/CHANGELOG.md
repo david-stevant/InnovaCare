@@ -2,6 +2,29 @@
 
 Les changements sont décrits en langage simple, du plus récent au plus ancien.
 
+## Version 0.15.2 — 13 décembre 2026 — Études closes, annuaire
+
+- **Études closes ou terminées** : toute leur colonne se grise automatiquement dans l'Excel, et
+  « Enregistrer dans l'Excel » (outil Paramètres) les range à droite de leur onglet (closes, puis
+  terminées) ; les valeurs ne changent pas. Un seul onglet par pôle, comme prévu (cahier des charges § 5).
+- **Annuaire** : supprimer ou insérer une ligne est permis (« Nom affiché » reste verrouillé).
+- **Doublons de l'annuaire signalés** (Publieur, outil interne → Mémos → « À compléter ») : même prénom et
+  NOM sans tenir compte des accents ni des majuscules, ou même NOM quand une ligne n'a pas de prénom
+  (« Dr NOM »), avec les numéros de ligne.
+- **Guide** : retirer une personne, étude qui se termine, rôle du Rapport de migration.
+- **Tests** : 166 tests.
+
+## Version 0.15.1 — 23 novembre 2026 — Optimisations après les premiers essais
+
+- **Page patients** : en haut, le titre puis, juste dessous, l'accroche en sous-titre ; la mascotte passe
+  à droite, avec une **bulle de BD** dont l'encoche pointe vers elle (accueil, étapes, conclusion).
+- **Mémos** (outil interne, site, newsletter) : la ligne 📌 n'affiche plus que « Intervention vs
+  comparateur » (le design la répétait souvent) ; une étude sans intervention est signalée dans
+  « À compléter dans l'Excel ».
+- **Accueil** : trois entrées — médecins libéraux, médecins du service (mémos), patients ; libellés
+  réglables dans l'outil Paramètres (règle 5 : « cardiologue » s'écrit dans les paramètres).
+- **Tests** : 163 tests.
+
 ## Version 0.15.0 — 23 novembre 2026 — Phase 5.2 : brouillon de newsletter du lundi
 
 - **Chaque lundi matin**, GitHub crée un ticket « Brouillon de newsletter — semaine du … » (et envoie un

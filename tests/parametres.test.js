@@ -72,7 +72,9 @@ test('mise à jour d\'un Excel : aller-retour sans perte (valeurs, annuaire, not
   const { contenu, signalements } = IC.lecture.versContenu(avant, PARAM);
   const apres = await lireTampon(await IC.gabarit.creerClasseur(ExcelJS, PARAM, contenu).xlsx.writeBuffer());
   assert.deepEqual(signalements, []);
-  assert.deepEqual(apres.etudes.map((e) => [e.pole, e.valeurs]), avant.etudes.map((e) => [e.pole, e.valeurs]));
+  // Mêmes études, mêmes valeurs ; seul l'ordre des colonnes peut changer (études closes rangées à droite).
+  const parNom = (l) => l.map((e) => [e.pole, e.valeurs]).sort((a, b) => (a[0] + a[1].nom).localeCompare(b[0] + b[1].nom));
+  assert.deepEqual(parNom(apres.etudes), parNom(avant.etudes));
   assert.deepEqual(apres.annuaire, avant.annuaire);
   assert.equal(apres.etudes.filter((e) => e.note).length, migre.resume.colonnesDecalees, 'les notes « à ressaisir » sont conservées');
   assert.equal(apres.rapport.length, migre.rapport.length, 'le rapport de migration est conservé');
