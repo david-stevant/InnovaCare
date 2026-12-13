@@ -961,7 +961,9 @@
       "aucune_etude": "Aucune étude publiée pour le moment.",
       "mise_a_jour": "Mise à jour",
       "contact": "Contact (messagerie sécurisée de santé)",
-      "avertissement_pro": "Le site est encore en phase de construction/test. Veuillez nous excuser en cas d'erreur(s)."
+      "avertissement_pro": "Le site est encore en phase de construction/test. Veuillez nous excuser en cas d'erreur(s).",
+      "entree_liberal": "Je suis cardiologue libéral",
+      "entree_service": "Je suis médecin/ARC du service"
     },
     "mentions": [
       {
