@@ -244,6 +244,22 @@ footer.pied-outil { margin: 32px 0 8px; font-size: 14px; color: var(--encre-douc
     <p class="note">Dernière étape : ouvrir le <strong>Publieur</strong> et cliquer sur « Publier », pour que le site utilise ces réglages.</p>
   </section>
 
+  <details class="carte" id="nouvelle-specialite">
+    <summary><strong>Nouvelle spécialité : partir de zéro</strong></summary>
+    <p>Pour créer l'outil d'une <strong>autre spécialité</strong> (mode d'emploi : <em>docs/TUTORIEL_NOUVELLE_SPECIALITE.md</em> du dépôt).
+       Ne sert pas pour l'usage courant.</p>
+    <ol>
+      <li><strong>Partir de réglages vierges</strong> : un seul pôle d'exemple, aucune pathologie, aucune vignette, le seul filtre « Âge ».
+          Complétez ensuite les rubriques (Identité d'abord, puis pôles, pathologies, vignettes, filtres, textes, Publication).</li>
+      <li><strong>Créer l'Excel vierge</strong> : un Excel des études sans aucune étude, avec ces réglages rangés dedans.</li>
+    </ol>
+    <div class="rangee">
+      <button type="button" id="bouton-vierge" class="secondaire">1. Partir de réglages vierges</button>
+      <button type="button" id="bouton-excel-vierge" class="secondaire">2. Créer un Excel vierge avec ces réglages</button>
+    </div>
+    <p id="etat-vierge" aria-live="polite"></p>
+  </details>
+
   <details class="carte">
     <summary><strong>Avancé : fichier parametres.json</strong></summary>
     <p class="note">Rarement utile : pour garder une copie des réglages ou en reprendre une.</p>
@@ -256,7 +272,7 @@ footer.pied-outil { margin: 32px 0 8px; font-size: 14px; color: var(--encre-douc
     <p id="message-fichier" class="note" aria-live="polite"></p>
   </details>
 
-  <footer class="pied-outil" data-version="959e008b">Paramètres de l'instance — version 959e008b</footer>
+  <footer class="pied-outil" data-version="c55e9eac">Paramètres de l'instance — version c55e9eac</footer>
 
 </div>
 <script type="application/json" id="donnees-parametres">
@@ -1223,7 +1239,9 @@ footer.pied-outil { margin: 32px 0 8px; font-size: 14px; color: var(--encre-douc
       "aucune_etude": "Aucune étude publiée pour le moment.",
       "mise_a_jour": "Mise à jour",
       "contact": "Contact (messagerie sécurisée de santé)",
-      "avertissement_pro": "Le site est encore en phase de construction/test. Veuillez nous excuser en cas d'erreur(s)."
+      "avertissement_pro": "Le site est encore en phase de construction/test. Veuillez nous excuser en cas d'erreur(s).",
+      "entree_liberal": "Je suis cardiologue libéral",
+      "entree_service": "Je suis médecin/ARC du service"
     },
     "mentions": [
       {
@@ -1298,6 +1316,249 @@ footer.pied-outil { margin: 32px 0 8px; font-size: 14px; color: var(--encre-douc
     "site_discret": true,
     "a_lire": "contacts_arc = false : aucune donnée d'ARC publiée (décision du 19/11/2026, en attendant l'information des intéressés). Seuls le nom de l'investigateur principal et son adresse MSSanté sont publiés, si elle est marquée vérifiée dans l'annuaire. site_discret = true : pages non référencées par les moteurs de recherche, bandeau « version de test ».",
     "goatcounter": "innovacoeur"
+  }
+}
+</script>
+<script type="application/json" id="donnees-parametres-vierge">
+{
+  "version": 1,
+  "a_lire": "Réglages VIERGES pour démarrer une nouvelle spécialité (docs/TUTORIEL_NOUVELLE_SPECIALITE.md). Les textes marqués « à compléter » entre crochets doivent être renseignés avant la première publication : le Publieur la refuse sinon. Ce fichier est public : il ne contient aucune donnée interne.",
+  "specialite": {
+    "nom": "[à compléter]",
+    "instance": "[à compléter]"
+  },
+  "modules": {
+    "interne": "[à compléter]",
+    "patient": "InnovActeur",
+    "professionnel": "InnovAction",
+    "plateforme": "InnovaCare"
+  },
+  "couleurs": {
+    "turquoise": "#00bac6",
+    "or": "#fab316",
+    "rose": "#ef4d89",
+    "vert": "#23cd4b"
+  },
+  "police": "DM Sans",
+  "poles": [
+    {
+      "id": "pole_1",
+      "nom": "Pôle 1"
+    }
+  ],
+  "listes": {
+    "phase": [
+      "I",
+      "II",
+      "III",
+      "IV",
+      "étude observationnelle",
+      "registre",
+      "dispositif médical"
+    ],
+    "statut": [
+      "à venir",
+      "ouvert",
+      "suspendu",
+      "clos aux inclusions (suivi)",
+      "terminé"
+    ],
+    "oui_non": [
+      "oui",
+      "non"
+    ],
+    "requis_exclu": [
+      "requis",
+      "exclu",
+      "indifférent"
+    ],
+    "fonction": [
+      "investigateur",
+      "ARC",
+      "autre"
+    ]
+  },
+  "annuaire": {
+    "format_email": "",
+    "format_mssante": ""
+  },
+  "groupes_pathologies": [],
+  "pathologies": [],
+  "vignettes": [],
+  "filtres": [
+    {
+      "id": "age",
+      "libelle": "Âge",
+      "type": "bornes",
+      "unite": "ans",
+      "valeur_min": 0,
+      "valeur_max": 120,
+      "visibilite": "patient",
+      "modules": [
+        "interne",
+        "professionnel",
+        "patient"
+      ],
+      "question_patient": "Votre âge",
+      "emoji": "🎂",
+      "aide_patient": "facultatif",
+      "unite_patient": "ans"
+    }
+  ],
+  "questions_patient_traitements": {
+    "question": "Traitements actuels",
+    "emoji": "💉",
+    "aide": "cochez ceux que vous prenez"
+  },
+  "champs": {},
+  "textes": {
+    "patient": {
+      "titre": "[à compléter]",
+      "accroche": "[à compléter]",
+      "sous_titre": [
+        "La recherche médicale : pourquoi pas vous ?"
+      ],
+      "bandeau": "[à compléter]",
+      "edito_titre": "Pourquoi participer à la recherche clinique ?",
+      "edito_texte": "La recherche clinique permet aux traitements de demain d'exister. Chaque patient contribue à faire avancer la médecine pour tous.",
+      "benefices": [
+        {
+          "emoji": "🔬",
+          "titre": "Accéder à l'innovation",
+          "texte": "Bénéficiez de traitements à la pointe, parfois des années avant leur mise sur le marché."
+        },
+        {
+          "emoji": "🤝",
+          "titre": "Un suivi renforcé",
+          "texte": "Les patients inclus bénéficient d'un suivi médical particulièrement attentif et régulier."
+        },
+        {
+          "emoji": "🌱",
+          "titre": "Contribuer pour les autres",
+          "texte": "Aidez les médecins à mieux comprendre les maladies et améliorer les traitements pour les générations futures."
+        },
+        {
+          "emoji": "🛡️",
+          "titre": "Un cadre sécurisé",
+          "texte": "Chaque étude suit un protocole rigoureux, approuvé par un comité d'éthique, pour garantir votre sécurité. Notre priorité reste votre santé !"
+        }
+      ],
+      "temoignages": [],
+      "appel_titre": "Existe-t-il un protocole qui pourrait vous concerner ?",
+      "appel_texte": "En quelques clics, découvrez si une étude en cours correspond à votre situation.",
+      "appel_bouton": "Faites le test",
+      "appel_duree": "< 1 min",
+      "etape1_titre": "Votre situation clinique",
+      "etape1_texte": "Sélectionnez la ou les situations qui correspondent à votre cas.",
+      "etape2_titre": "Quelques précisions",
+      "etape2_texte": "Ces informations aident à affiner les résultats. Renseignez uniquement ce que vous souhaitez.",
+      "bouton_resultats": "Voir les résultats",
+      "resultat_bouton_contact": "Contacter l'équipe de recherche",
+      "resultat_bouton_cardiologue": "Parlez-en à votre médecin",
+      "resultat_en_pratique": "En pratique :",
+      "aucun_resultat_titre": "Pas de protocole correspondant pour le moment",
+      "aucun_resultat_texte": "La recherche avance vite et de nouveaux protocoles pourraient bientôt vous être proposés. Merci d'avoir fait le test.",
+      "aucun_resultat_conseil": "N'hésitez pas à en parler à votre médecin lors de votre prochaine consultation.",
+      "bouton_recommencer": "Recommencer le test",
+      "pied_de_page": [
+        "[à compléter]"
+      ],
+      "avertissement": "Cet outil est fourni à titre informatif. L'éligibilité définitive sera confirmée par votre médecin et l'équipe de recherche.",
+      "conclusion": "Devenez InnovActeur !",
+      "mascotte_forme": "rond",
+      "mascotte_accueil": "",
+      "mascotte_etape1": "",
+      "mascotte_etape2": "",
+      "mascotte_resultats": "",
+      "mascotte_aucun": ""
+    },
+    "email_patient": {
+      "objet": "Demande d'information — Protocole {protocole}",
+      "corps": [
+        "Bonjour,",
+        "Je suis Monsieur / Madame ____________, né(e) le ___/___/______.",
+        "J'ai appris l'existence du protocole {protocole}, qui pourrait me concerner. Pourriez-vous me recontacter pour me donner des renseignements complémentaires ?",
+        "Mes coordonnées :",
+        "numéro de téléphone :",
+        "adresse e-mail :",
+        "Bien cordialement."
+      ],
+      "titre_fenetre": "Texte à copier-coller dans votre e-mail",
+      "bouton_copier": "Copier",
+      "bouton_messagerie": "Ouvrir ma messagerie"
+    },
+    "adressage": {
+      "objet": "Adressage protocole {protocole}",
+      "corps": []
+    },
+    "site": {
+      "bandeau_test": "Version de test — ne pas diffuser.",
+      "titre_liste": "Études ouvertes aux inclusions",
+      "aucune_etude": "Aucune étude publiée pour le moment.",
+      "mise_a_jour": "Mise à jour",
+      "contact": "Contact (messagerie sécurisée de santé)"
+    },
+    "mentions": [
+      {
+        "titre": "Éditeur",
+        "texte": "[à compléter]"
+      },
+      {
+        "titre": "Finalité",
+        "texte": "Ce site présente les études de recherche clinique ouvertes aux inclusions, pour les faire connaître aux patients et aux médecins."
+      },
+      {
+        "titre": "Données personnelles",
+        "texte": "Ce site ne collecte aucune donnée personnelle. Il n'utilise aucun cookie et aucun formulaire n'envoie d'information. Ce que vous saisissez reste dans votre navigateur et disparaît à la fermeture de la page."
+      },
+      {
+        "titre": "Mesure d'audience",
+        "texte": "Aucune mesure d'audience n'est réalisée pour le moment."
+      },
+      {
+        "titre": "Hébergement",
+        "texte": "Site hébergé par GitHub Pages (GitHub, Inc.)."
+      },
+      {
+        "titre": "Contact",
+        "texte": "[à compléter]"
+      }
+    ]
+  },
+  "memos": {
+    "titre": "Mémos Études Cliniques",
+    "hashtags": "",
+    "emoji_etude": "🔬",
+    "emoji_design": "📌",
+    "emoji_criteres": "✅",
+    "emoji_contact": "📞",
+    "libelle_criteres": "Principaux critères d'inclusion",
+    "sections": [
+      {
+        "titre": "Pôle 1",
+        "emoji": "🔹",
+        "poles": [
+          "pole_1"
+        ]
+      }
+    ],
+    "pied": "Pour toute question sur les critères détaillés ou les critères d'exclusion, contacter directement l'ARC référent ou l'investigateur principal de l'étude."
+  },
+  "newsletter": {
+    "jour": "lundi",
+    "nombre_etudes_min": 2,
+    "nombre_etudes_max": 3,
+    "rappel": "Si l'Excel a changé cette semaine, pensez à publier.",
+    "delai_alerte_maj_mois": 6
+  },
+  "publication": {
+    "depot": "",
+    "branche": "main",
+    "chemin": "site/donnees/protocoles.json",
+    "url_site": "",
+    "contacts_arc": false,
+    "site_discret": true,
+    "goatcounter": ""
   }
 }
 </script>
@@ -1891,7 +2152,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   const CHAMPS_AFFICHAGE = [
     Object.assign({ id: 'afficher_ecardioscope', libelle: 'Afficher dans l\'outil interne', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude apparaît dans l\'outil des médecins du service.' }, INTERNE),
-    Object.assign({ id: 'afficher_innovaction', libelle: 'Afficher aux médecins libéraux', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est publiée pour les cardiologues libéraux.' }, INTERNE),
+    Object.assign({ id: 'afficher_innovaction', libelle: 'Afficher aux médecins libéraux', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est publiée pour les médecins libéraux.' }, INTERNE),
     Object.assign({ id: 'afficher_innovacteur', libelle: 'Afficher aux patients', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est proposée aux patients. Exige une phrase patient et une vignette.' }, INTERNE),
   ];
 
@@ -2641,6 +2902,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     'textes.adressage': 'Messages types › Adressage (libéraux)', 'textes.mentions': 'Page Mentions',
     'textes.site': 'Publication', 'memos': 'Mémos', 'memos.sections': 'Sections des mémos', 'newsletter': 'Newsletter',
     'champs': 'Messages d\'aide des lignes de l\'Excel', 'specialite': 'Identité', 'modules': 'Identité',
+    'specialite.nom': 'Identité › Spécialité', 'specialite.instance': 'Identité › Nom de l\'instance',
+    'modules.interne': 'Identité › Outil interne', 'modules.patient': 'Identité › Outil patient',
+    'modules.professionnel': 'Identité › Outil médecins libéraux', 'modules.plateforme': 'Identité › Plateforme',
     'poles': 'Pôles', 'groupes_pathologies': 'Groupes de pathologies', 'pathologies': 'Pathologies',
     'vignettes': 'Vignettes patient', 'filtres': 'Filtres d\'éligibilité et traitements', 'listes': 'Listes de valeurs',
     'annuaire': 'Annuaire (formats d\'adresse)', 'publication': 'Publication',
@@ -2651,6 +2915,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     question_patient: 'Question posée au patient', libelle_patient: 'Libellé patient (traitement)', libelle: 'Libellé',
     aide_patient: 'Aide (patient)', corps: 'corps', objet: 'objet', texte: 'Texte', titre: 'Titre', nom: 'Nom',
     synonymes: 'Synonymes', description: 'Description', avertissement_pro: 'Avertissement de la page des médecins',
+    accroche: 'Accroche', bandeau: 'Bandeau', pied_de_page: 'Pied de page', sous_titre: 'Sous-titre',
   };
 
   /** Chemin dans les réglages → endroit lisible : « Pathologies › CMD › synonymes », « … › corps, ligne 3 ». */
@@ -2704,6 +2969,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const signaler = (raison, m) => problemes.push(ou + ' : ' + raison + ' (« ' + extrait(texte, m.index, m[0].length) + ' »).');
       let m;
       if ((m = /\[interne/i.exec(texte))) signaler('contenu interne', m);
+      // Réglages vierges (nouvelle spécialité) : un texte « [à compléter] » ne doit pas arriver sur le site.
+      if ((m = /\[à compléter\]/i.exec(texte))) signaler('texte encore « [à compléter] »', m);
       if ((m = /\bDECT\b/i.exec(texte)) || (chemin[chemin.length - 1] === 'dect' && (m = { index: 0, 0: texte }))) signaler('le mot « DECT » (les numéros de poste ne sont jamais publiés)', m);
       if (nom) {
         const sansAdresses = texte.replace(nom.adresses, (x) => ' '.repeat(x.length)); // garde les positions
@@ -2894,6 +3161,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   'use strict';
   const IC = window.InnovaCare;
   const ORIGINE = JSON.parse(document.getElementById('donnees-parametres').textContent);
+  // Réglages vierges, pour démarrer une nouvelle spécialité (docs/TUTORIEL_NOUVELLE_SPECIALITE.md).
+  const VIERGE = JSON.parse(document.getElementById('donnees-parametres-vierge').textContent);
   let P = JSON.parse(JSON.stringify(ORIGINE));
   let nomFichier = 'réglages de départ de l\'outil (aucun Excel ouvert)';
   let excel = null;      // { poignee, fichier, nom, sansParametres } : l'Excel ouvert
@@ -2957,6 +3226,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       { chemin: 'annuaire.format_mssante', libelle: 'Format des adresses MSSanté' },
     ] },
     { titre: 'Mascotte et conclusion (page patient)', champs: [
+      { chemin: 'textes.patient.mascotte_forme', libelle: 'Forme de la mascotte', type: 'choix', options: () => [
+        { valeur: '', libelle: 'cœur (par défaut)' }, { valeur: 'coeur', libelle: 'cœur' }, { valeur: 'rond', libelle: 'rond (neutre)' }] },
       { chemin: 'textes.patient.mascotte_accueil', libelle: 'Bulle de la mascotte : accueil', type: 'long', aide: 'Vide = texte de départ proposé.' },
       { chemin: 'textes.patient.mascotte_etape1', libelle: 'Bulle : étape 1 (situation)', type: 'long' },
       { chemin: 'textes.patient.mascotte_etape2', libelle: 'Bulle : étape 2 (questions)', type: 'long' },
@@ -3243,7 +3514,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (fevg) {
       question.appendChild(el('div', { className: 'question' }, (fevg.emoji ? fevg.emoji + ' ' : '') + fevg.question_patient));
       const reponses = el('div', { className: 'reponses' });
-      for (const r of fevg.reponses_patient || [{ libelle: 'Oui' }, { libelle: 'Non' }]) reponses.appendChild(el('span', null, r.libelle));
+      // Filtre à bornes sans réponses proposées : le patient tape un nombre.
+      const proposees = fevg.reponses_patient || (fevg.type === 'bornes' ? [{ libelle: '…' + (fevg.unite_patient || fevg.unite ? ' ' + (fevg.unite_patient || fevg.unite) : '') }] : [{ libelle: 'Oui' }, { libelle: 'Non' }]);
+      for (const r of proposees) reponses.appendChild(el('span', null, r.libelle));
       question.appendChild(reponses);
     }
     const t = (P.textes && P.textes.patient) || {};
@@ -3392,6 +3665,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     etat.className = '';
     if (!excel) { etat.textContent = 'Ouvrez d\'abord l\'Excel (section 1).'; return; }
     if (verifier().length) { etat.textContent = 'Corrigez d\'abord les problèmes signalés en haut de la liste des rubriques.'; return; }
+    // Garde-fou : des réglages d'une AUTRE instance (par exemple les réglages vierges) ne remplacent pas
+    // ceux de l'Excel ouvert sans confirmation explicite.
+    const instanceExcel = excel.parametres && excel.parametres.specialite && excel.parametres.specialite.instance;
+    const instanceAffichee = P.specialite && P.specialite.instance;
+    if (instanceExcel && instanceExcel !== instanceAffichee
+      && !window.confirm('Attention : l\'Excel ouvert contient les réglages de « ' + instanceExcel + ' », et vous allez les remplacer par ceux de « ' + (instanceAffichee || '?') + ' ».\n'
+        + 'Pour une nouvelle spécialité, utilisez plutôt « Créer un Excel vierge ». Remplacer quand même ?')) { etat.textContent = 'Enregistrement annulé : rien n\'a été écrit.'; return; }
     $('bouton-enregistrer').disabled = true;
     try {
       const ecriturePermise = excel.poignee ? await IC.memoireFichier.autoriserEcriture(excel.poignee) : false;
@@ -3452,6 +3732,45 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
   }
 
+  // --- Nouvelle spécialité : réglages vierges, Excel vierge --------------------------------
+
+  /** Remplace les réglages affichés par les réglages vierges (rien n'est écrit tant qu'on n'enregistre pas). */
+  function partirVierge() {
+    if (!window.confirm('Remplacer TOUS les réglages affichés par des réglages vierges (nouvelle spécialité) ?\n'
+      + 'Rien n\'est écrit pour l\'instant : l\'Excel ouvert (s\'il y en a un) n\'est pas modifié tant que vous ne cliquez pas sur « Enregistrer dans l\'Excel ».')) return;
+    P = JSON.parse(JSON.stringify(VIERGE));
+    nonEnregistre = true;
+    nomFichier = 'réglages vierges (nouvelle spécialité), à compléter puis à ranger dans un Excel vierge (rubrique « Nouvelle spécialité », en bas)';
+    garderBrouillon();
+    toutRedessiner();
+    $('etat-vierge').className = 'etat-ok';
+    $('etat-vierge').textContent = '✔ Réglages vierges affichés. Complétez les rubriques, en commençant par « Identité » ; les lignes « [à compléter] » sont listées en haut des rubriques.';
+  }
+
+  /** Fabrique un Excel des études VIDE (aucune étude, annuaire vide) qui contient les réglages affichés. */
+  async function creerExcelVierge() {
+    const etat = $('etat-vierge');
+    etat.className = '';
+    const problemes = verifier();
+    if (problemes.length) { etat.className = 'etat-echec'; etat.textContent = '✘ Corrigez d\'abord les problèmes signalés en haut des rubriques.'; return; }
+    const instance = ((P.specialite && P.specialite.instance) || '').trim();
+    if (!instance || /\[à compléter\]/i.test(instance + ' ' + ((P.specialite || {}).nom || ''))) {
+      etat.className = 'etat-echec'; etat.textContent = '✘ Renseignez d\'abord la rubrique « Identité » (spécialité et nom de l\'instance) : le nom du fichier en dépend.'; return;
+    }
+    try {
+      const tampon = await IC.gabarit.creerClasseur(window.ExcelJS, P).xlsx.writeBuffer();
+      const nom = nomExcelAttendu();
+      telechargerBlob(tampon, TYPE_EXCEL, nom);
+      etat.className = 'etat-ok';
+      etat.textContent = '✔ « ' + nom + ' » téléchargé (dossier « Téléchargements ») : ' + (P.poles || []).length + ' onglet(s) de pôle, annuaire vide, réglages rangés dedans. '
+        + 'Déplacez-le dans le dossier des outils, sur le disque partagé, puis ouvrez-le ici (section 1) : c\'est désormais LE fichier de travail.';
+    } catch (erreur) {
+      console.error(erreur);
+      etat.className = 'etat-echec';
+      etat.textContent = '✘ L\'Excel n\'a pas pu être fabriqué (' + erreur.message + ').';
+    }
+  }
+
   // --- Démarrage ------------------------------------------------------------------------
 
   async function demarrer() {
@@ -3466,6 +3785,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     $('bouton-enregistrer').addEventListener('click', enregistrer);
     $('bouton-reprendre').addEventListener('click', reprendreBrouillon);
     $('bouton-effacer-brouillon').addEventListener('click', effacerBrouillon);
+    $('bouton-vierge').addEventListener('click', partirVierge);
+    $('bouton-excel-vierge').addEventListener('click', creerExcelVierge);
     // Toute saisie dans les rubriques = modification à enregistrer.
     ['input', 'change'].forEach((n) => $('rubriques').addEventListener(n, () => { nonEnregistre = true; }));
     $('rubriques').addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') nonEnregistre = true; });

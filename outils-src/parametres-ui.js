@@ -13,6 +13,8 @@
   'use strict';
   const IC = window.InnovaCare;
   const ORIGINE = JSON.parse(document.getElementById('donnees-parametres').textContent);
+  // Réglages vierges, pour démarrer une nouvelle spécialité (docs/TUTORIEL_NOUVELLE_SPECIALITE.md).
+  const VIERGE = JSON.parse(document.getElementById('donnees-parametres-vierge').textContent);
   let P = JSON.parse(JSON.stringify(ORIGINE));
   let nomFichier = 'réglages de départ de l\'outil (aucun Excel ouvert)';
   let excel = null;      // { poignee, fichier, nom, sansParametres } : l'Excel ouvert
@@ -76,6 +78,8 @@
       { chemin: 'annuaire.format_mssante', libelle: 'Format des adresses MSSanté' },
     ] },
     { titre: 'Mascotte et conclusion (page patient)', champs: [
+      { chemin: 'textes.patient.mascotte_forme', libelle: 'Forme de la mascotte', type: 'choix', options: () => [
+        { valeur: '', libelle: 'cœur (par défaut)' }, { valeur: 'coeur', libelle: 'cœur' }, { valeur: 'rond', libelle: 'rond (neutre)' }] },
       { chemin: 'textes.patient.mascotte_accueil', libelle: 'Bulle de la mascotte : accueil', type: 'long', aide: 'Vide = texte de départ proposé.' },
       { chemin: 'textes.patient.mascotte_etape1', libelle: 'Bulle : étape 1 (situation)', type: 'long' },
       { chemin: 'textes.patient.mascotte_etape2', libelle: 'Bulle : étape 2 (questions)', type: 'long' },
@@ -362,7 +366,9 @@
     if (fevg) {
       question.appendChild(el('div', { className: 'question' }, (fevg.emoji ? fevg.emoji + ' ' : '') + fevg.question_patient));
       const reponses = el('div', { className: 'reponses' });
-      for (const r of fevg.reponses_patient || [{ libelle: 'Oui' }, { libelle: 'Non' }]) reponses.appendChild(el('span', null, r.libelle));
+      // Filtre à bornes sans réponses proposées : le patient tape un nombre.
+      const proposees = fevg.reponses_patient || (fevg.type === 'bornes' ? [{ libelle: '…' + (fevg.unite_patient || fevg.unite ? ' ' + (fevg.unite_patient || fevg.unite) : '') }] : [{ libelle: 'Oui' }, { libelle: 'Non' }]);
+      for (const r of proposees) reponses.appendChild(el('span', null, r.libelle));
       question.appendChild(reponses);
     }
     const t = (P.textes && P.textes.patient) || {};
@@ -511,6 +517,13 @@
     etat.className = '';
     if (!excel) { etat.textContent = 'Ouvrez d\'abord l\'Excel (section 1).'; return; }
     if (verifier().length) { etat.textContent = 'Corrigez d\'abord les problèmes signalés en haut de la liste des rubriques.'; return; }
+    // Garde-fou : des réglages d'une AUTRE instance (par exemple les réglages vierges) ne remplacent pas
+    // ceux de l'Excel ouvert sans confirmation explicite.
+    const instanceExcel = excel.parametres && excel.parametres.specialite && excel.parametres.specialite.instance;
+    const instanceAffichee = P.specialite && P.specialite.instance;
+    if (instanceExcel && instanceExcel !== instanceAffichee
+      && !window.confirm('Attention : l\'Excel ouvert contient les réglages de « ' + instanceExcel + ' », et vous allez les remplacer par ceux de « ' + (instanceAffichee || '?') + ' ».\n'
+        + 'Pour une nouvelle spécialité, utilisez plutôt « Créer un Excel vierge ». Remplacer quand même ?')) { etat.textContent = 'Enregistrement annulé : rien n\'a été écrit.'; return; }
     $('bouton-enregistrer').disabled = true;
     try {
       const ecriturePermise = excel.poignee ? await IC.memoireFichier.autoriserEcriture(excel.poignee) : false;
@@ -571,6 +584,45 @@
     }
   }
 
+  // --- Nouvelle spécialité : réglages vierges, Excel vierge --------------------------------
+
+  /** Remplace les réglages affichés par les réglages vierges (rien n'est écrit tant qu'on n'enregistre pas). */
+  function partirVierge() {
+    if (!window.confirm('Remplacer TOUS les réglages affichés par des réglages vierges (nouvelle spécialité) ?\n'
+      + 'Rien n\'est écrit pour l\'instant : l\'Excel ouvert (s\'il y en a un) n\'est pas modifié tant que vous ne cliquez pas sur « Enregistrer dans l\'Excel ».')) return;
+    P = JSON.parse(JSON.stringify(VIERGE));
+    nonEnregistre = true;
+    nomFichier = 'réglages vierges (nouvelle spécialité), à compléter puis à ranger dans un Excel vierge (rubrique « Nouvelle spécialité », en bas)';
+    garderBrouillon();
+    toutRedessiner();
+    $('etat-vierge').className = 'etat-ok';
+    $('etat-vierge').textContent = '✔ Réglages vierges affichés. Complétez les rubriques, en commençant par « Identité » ; les lignes « [à compléter] » sont listées en haut des rubriques.';
+  }
+
+  /** Fabrique un Excel des études VIDE (aucune étude, annuaire vide) qui contient les réglages affichés. */
+  async function creerExcelVierge() {
+    const etat = $('etat-vierge');
+    etat.className = '';
+    const problemes = verifier();
+    if (problemes.length) { etat.className = 'etat-echec'; etat.textContent = '✘ Corrigez d\'abord les problèmes signalés en haut des rubriques.'; return; }
+    const instance = ((P.specialite && P.specialite.instance) || '').trim();
+    if (!instance || /\[à compléter\]/i.test(instance + ' ' + ((P.specialite || {}).nom || ''))) {
+      etat.className = 'etat-echec'; etat.textContent = '✘ Renseignez d\'abord la rubrique « Identité » (spécialité et nom de l\'instance) : le nom du fichier en dépend.'; return;
+    }
+    try {
+      const tampon = await IC.gabarit.creerClasseur(window.ExcelJS, P).xlsx.writeBuffer();
+      const nom = nomExcelAttendu();
+      telechargerBlob(tampon, TYPE_EXCEL, nom);
+      etat.className = 'etat-ok';
+      etat.textContent = '✔ « ' + nom + ' » téléchargé (dossier « Téléchargements ») : ' + (P.poles || []).length + ' onglet(s) de pôle, annuaire vide, réglages rangés dedans. '
+        + 'Déplacez-le dans le dossier des outils, sur le disque partagé, puis ouvrez-le ici (section 1) : c\'est désormais LE fichier de travail.';
+    } catch (erreur) {
+      console.error(erreur);
+      etat.className = 'etat-echec';
+      etat.textContent = '✘ L\'Excel n\'a pas pu être fabriqué (' + erreur.message + ').';
+    }
+  }
+
   // --- Démarrage ------------------------------------------------------------------------
 
   async function demarrer() {
@@ -585,6 +637,8 @@
     $('bouton-enregistrer').addEventListener('click', enregistrer);
     $('bouton-reprendre').addEventListener('click', reprendreBrouillon);
     $('bouton-effacer-brouillon').addEventListener('click', effacerBrouillon);
+    $('bouton-vierge').addEventListener('click', partirVierge);
+    $('bouton-excel-vierge').addEventListener('click', creerExcelVierge);
     // Toute saisie dans les rubriques = modification à enregistrer.
     ['input', 'change'].forEach((n) => $('rubriques').addEventListener(n, () => { nonEnregistre = true; }));
     $('rubriques').addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') nonEnregistre = true; });

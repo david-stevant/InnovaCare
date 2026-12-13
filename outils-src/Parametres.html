@@ -114,6 +114,22 @@
     <p class="note">Dernière étape : ouvrir le <strong>Publieur</strong> et cliquer sur « Publier », pour que le site utilise ces réglages.</p>
   </section>
 
+  <details class="carte" id="nouvelle-specialite">
+    <summary><strong>Nouvelle spécialité : partir de zéro</strong></summary>
+    <p>Pour créer l'outil d'une <strong>autre spécialité</strong> (mode d'emploi : <em>docs/TUTORIEL_NOUVELLE_SPECIALITE.md</em> du dépôt).
+       Ne sert pas pour l'usage courant.</p>
+    <ol>
+      <li><strong>Partir de réglages vierges</strong> : un seul pôle d'exemple, aucune pathologie, aucune vignette, le seul filtre « Âge ».
+          Complétez ensuite les rubriques (Identité d'abord, puis pôles, pathologies, vignettes, filtres, textes, Publication).</li>
+      <li><strong>Créer l'Excel vierge</strong> : un Excel des études sans aucune étude, avec ces réglages rangés dedans.</li>
+    </ol>
+    <div class="rangee">
+      <button type="button" id="bouton-vierge" class="secondaire">1. Partir de réglages vierges</button>
+      <button type="button" id="bouton-excel-vierge" class="secondaire">2. Créer un Excel vierge avec ces réglages</button>
+    </div>
+    <p id="etat-vierge" aria-live="polite"></p>
+  </details>
+
   <details class="carte">
     <summary><strong>Avancé : fichier parametres.json</strong></summary>
     <p class="note">Rarement utile : pour garder une copie des réglages ou en reprendre une.</p>
@@ -130,6 +146,7 @@
 
 </div>
 <!--@inclure site/donnees/parametres.json-->
+<!--@inclure outils-src/donnees/parametres-vierge.json-->
 <!--@inclure outils-src/bibliotheques/exceljs/exceljs.min.js-->
 <!--@inclure src/texte.js-->
 <!--@inclure src/normalisation.js-->

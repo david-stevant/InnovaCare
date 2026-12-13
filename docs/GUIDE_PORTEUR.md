@@ -38,6 +38,7 @@ Sommaire
 12. La page des patients (InnovActeur)
 13. Mémos publics et mesure d'audience
 14. Le brouillon de newsletter du lundi
+15. Le dépôt modèle (nouvelle spécialité)
 
 ---
 
@@ -382,3 +383,22 @@ Une fois la newsletter envoyée, fermer le ticket (« Close issue »).
 
 Le ticket ne contient que des données déjà publiques : il peut rester visible. L'historique des études
 présentées est enregistré automatiquement dans `newsletter/historique.json`.
+
+## 15. Le dépôt modèle (nouvelle spécialité)
+
+Un collègue d'une autre spécialité peut créer ses propres outils à partir de votre dépôt, sans rien
+vous demander : mode d'emploi dans `docs/TUTORIEL_NOUVELLE_SPECIALITE.md` (6 étapes).
+
+**À faire une seule fois** : sur github.com, dépôt InnovaCare → **Settings** → onglet **General** → cocher
+**« Template repository »**. Le bouton vert « Use this template » apparaît alors en haut du dépôt.
+
+Ce que cela ne change pas pour vous :
+- votre site, vos réglages et votre Excel ne sont pas touchés : le collègue travaille dans **sa** copie ;
+- sa copie ne met rien en ligne tant qu'il n'a pas publié ses propres réglages (garde-fou automatique) ;
+- l'outil Paramètres a un bloc « Nouvelle spécialité » replié tout en bas : **ne vous en servez pas**
+  pour l'usage courant. Si vous cliquez par erreur sur « Partir de réglages vierges », rien n'est
+  écrit ; « Recharger » l'Excel annule. Et « Enregistrer dans l'Excel » demande une confirmation si les
+  réglages affichés ne sont pas ceux de votre instance.
+
+Quand vous améliorez un outil, vos collègues récupèrent la nouvelle version en retéléchargeant le
+fichier depuis le dossier `outils` de **votre** dépôt.

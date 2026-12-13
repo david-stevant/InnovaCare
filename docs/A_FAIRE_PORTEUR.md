@@ -8,9 +8,10 @@ l'**outil Paramètres**, puis « Enregistrer dans l'Excel », puis **Publieur** 
 
 ## En attente
 
-- [ ] **Libellés des entrées de l'accueil** (après fusion des optimisations du 23/11) : Paramètres →
-      « Publication » → « Accueil : entrée… » (ex. « Je suis cardiologue libéral », « Je suis cardiologue
-      du service hospitalier »). Vides = « Je suis médecin libéral », « Je suis médecin du service ».
+- [ ] **Dépôt modèle** (après fusion de la phase 6) : github.com → dépôt InnovaCare → Settings → General →
+      cocher **« Template repository »** (guide, § 15). Puis relire `docs/TUTORIEL_NOUVELLE_SPECIALITE.md`.
+- [ ] **Annuaire** : vider ou supprimer les lignes en double (Dr PLESSIS, Dr JACOBI), puis, une fois les
+      corrections faites, **supprimer l'onglet « Rapport de migration »**.
 - [ ] **Grosse vérification de l'Excel** : outil interne → Catalogue → vue Tableau, statut « Tous », case
       « inclure les études non affichées » ; onglet Mémos → « À compléter dans l'Excel » (désormais aussi
       les études sans « Intervention vs comparateur ») ; Publieur → avertissements ; newsletter → Contrôles.
@@ -18,10 +19,6 @@ l'**outil Paramètres**, puis « Enregistrer dans l'Excel », puis **Publieur** 
 - [ ] **Newsletter** (après fusion de la phase 5.2) : bouton « Watch » du dépôt pour recevoir l'e-mail ;
       puis l'essayer : Actions → « Brouillon de newsletter » → « Run workflow » (guide, § 14).
 
-- [ ] **Mesure d'audience** (après fusion de la phase 5.1) : créer un compte gratuit sur
-      goatcounter.com (choisir un code, ex. « innovacoeur »), puis Paramètres → « Publication » →
-      « Code GoatCounter ». **Mettre à jour la rubrique « Mesure d'audience » de vos Mentions**
-      (Paramètres → « Page Mentions ») : elle dit aujourd'hui qu'aucune mesure n'est faite.
 - [ ] **« Mettre en avant »** : il est désormais publié (décision du 23/11) ; republier pour qu'il soit
       pris en compte (newsletter du lundi, ordre des mémos).
 
@@ -37,6 +34,9 @@ l'**outil Paramètres**, puis « Enregistrer dans l'Excel », puis **Publieur** 
 - [ ] Avant de rendre le site non discret : avis de la DRCI, information du DPO.
 
 ## Fait
+
+- [x] Libellés des entrées de l'accueil (« Je suis cardiologue libéral », « … médecin/ARC du service »).
+- [x] Mesure d'audience : code GoatCounter saisi, rubrique « Mesure d'audience » des Mentions mise à jour.
 
 - [x] Bulles de la mascotte personnalisées (vues en ligne le 23/11).
 

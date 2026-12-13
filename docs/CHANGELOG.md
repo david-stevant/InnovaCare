@@ -2,6 +2,32 @@
 
 Les changements sont décrits en langage simple, du plus récent au plus ancien.
 
+## Version 1.0.0 — 13 décembre 2026 — Phase 6 : duplication pour une autre spécialité
+
+Fin de la feuille de route (phases 1 à 6).
+
+- **Dépôt modèle** : un collègue crée l'outil de sa spécialité avec « Use this template » sur GitHub, puis
+  suit `docs/TUTORIEL_NOUVELLE_SPECIALITE.md` (6 étapes, une demi-journée, aucun code).
+- **Outil Paramètres**, nouveau bloc « Nouvelle spécialité » replié en bas :
+  - « Partir de réglages vierges » : aucun terme de cardiologie, un pôle d'exemple, le seul filtre
+    « Âge » ;
+  - « Créer un Excel vierge avec ces réglages ».
+  - Garde-fou : « Enregistrer dans l'Excel » demande confirmation si les réglages affichés appartiennent
+    à une autre instance que l'Excel ouvert.
+- **Publication** : un texte encore « [à compléter] » bloque la publication des réglages, avec l'endroit
+  à corriger. Les endroits signalés sont plus lisibles (« Identité › Nom de l'instance »).
+- **Copies du modèle** : tant que les réglages publiés ne désignent pas le dépôt où l'on se trouve, ni
+  le site ni la newsletter ne partent. Les données de l'instance d'origine ne sont donc jamais mises en
+  ligne sous l'adresse d'un collègue.
+- **Rien de propre à la cardiologie dans les textes par défaut** :
+  - page patients : « Parlez-en à votre médecin » si le texte n'est pas réglé (vos réglages actuels ne
+    changent pas) ;
+  - aide de l'Excel : « médecins libéraux » ;
+  - mascotte : forme réglable, « cœur » ou « rond ». Sans réglage, elle reste un cœur.
+- **Aperçu** de l'outil Paramètres : une question à nombre (âge) n'affiche plus « Oui / Non ».
+- **README** à la racine du dépôt.
+- **Tests** : 173 tests, dont une instance fictive « dermatologie » de bout en bout.
+
 ## Version 0.15.2 — 13 décembre 2026 — Études closes, annuaire
 
 - **Études closes ou terminées** : toute leur colonne se grise automatiquement dans l'Excel, et

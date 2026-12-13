@@ -188,7 +188,7 @@ footer.pied-outil { margin: 32px 0 8px; font-size: 14px; color: var(--encre-douc
     </section>
   </div>
 
-  <footer class="pied-outil" data-version="43aa0e6f">Migration vers l'Excel harmonisé — version 43aa0e6f</footer>
+  <footer class="pied-outil" data-version="18e03a04">Migration vers l'Excel harmonisé — version 18e03a04</footer>
 
 </div>
 <script type="application/json" id="donnees-parametres">
@@ -1155,7 +1155,9 @@ footer.pied-outil { margin: 32px 0 8px; font-size: 14px; color: var(--encre-douc
       "aucune_etude": "Aucune étude publiée pour le moment.",
       "mise_a_jour": "Mise à jour",
       "contact": "Contact (messagerie sécurisée de santé)",
-      "avertissement_pro": "Le site est encore en phase de construction/test. Veuillez nous excuser en cas d'erreur(s)."
+      "avertissement_pro": "Le site est encore en phase de construction/test. Veuillez nous excuser en cas d'erreur(s).",
+      "entree_liberal": "Je suis cardiologue libéral",
+      "entree_service": "Je suis médecin/ARC du service"
     },
     "mentions": [
       {
@@ -2876,7 +2878,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   const CHAMPS_AFFICHAGE = [
     Object.assign({ id: 'afficher_ecardioscope', libelle: 'Afficher dans l\'outil interne', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude apparaît dans l\'outil des médecins du service.' }, INTERNE),
-    Object.assign({ id: 'afficher_innovaction', libelle: 'Afficher aux médecins libéraux', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est publiée pour les cardiologues libéraux.' }, INTERNE),
+    Object.assign({ id: 'afficher_innovaction', libelle: 'Afficher aux médecins libéraux', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est publiée pour les médecins libéraux.' }, INTERNE),
     Object.assign({ id: 'afficher_innovacteur', libelle: 'Afficher aux patients', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est proposée aux patients. Exige une phrase patient et une vignette.' }, INTERNE),
   ];
 
