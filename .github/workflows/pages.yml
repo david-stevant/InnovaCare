@@ -3,6 +3,8 @@
 # Publieur envoie un nouveau protocoles.json), ou à la main (onglet Actions).
 # SÉCURITÉ : les tests automatiques passent AVANT le déploiement ; s'ils échouent (par exemple un
 # champ interne dans protocoles.json), rien n'est mis en ligne.
+# COPIE DU MODÈLE (nouvelle spécialité) : tant que les réglages publiés ne désignent pas CE dépôt
+# (première publication pas encore faite), rien n'est mis en ligne (outils-src/instance-configuree.mjs).
 name: Site public (GitHub Pages)
 
 on:
@@ -10,7 +12,7 @@ on:
     branches: [main]
     # site/ (nouvelles données ou pages), et aussi les tests et ce fichier : un correctif des tests
     # relance ainsi la mise en ligne, sans manipulation.
-    paths: ['site/**', 'tests/**', 'src/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'tests/**', 'src/**', '.github/workflows/pages.yml', 'outils-src/instance-configuree.mjs']
   workflow_dispatch:
 
 permissions:
@@ -35,9 +37,14 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: instance
+        run: node outils-src/instance-configuree.mjs
+      - if: steps.instance.outputs.configuree == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.instance.outputs.configuree == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - id: deploiement
+        if: steps.instance.outputs.configuree == 'true'
         uses: actions/deploy-pages@v4

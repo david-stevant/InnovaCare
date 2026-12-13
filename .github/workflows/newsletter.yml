@@ -3,6 +3,8 @@
 # de notification à chaque personne qui suit le dépôt (bouton « Watch »).
 # Seules les données PUBLIQUES du site sont utilisées : le ticket peut rester visible.
 # Pour tester : onglet Actions → « Brouillon de newsletter » → « Run workflow ».
+# COPIE DU MODÈLE (nouvelle spécialité) : rien n'est fait tant que les réglages publiés ne désignent
+# pas CE dépôt (outils-src/instance-configuree.mjs).
 name: Brouillon de newsletter
 
 on:
@@ -22,11 +24,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Vérifier que l'instance est configurée pour ce dépôt
+        id: instance
+        run: node outils-src/instance-configuree.mjs
       - name: Créer le ticket du brouillon
+        if: steps.instance.outputs.configuree == 'true'
         run: node outils-src/newsletter.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Enregistrer l'historique des études présentées
+        if: steps.instance.outputs.configuree == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"

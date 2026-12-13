@@ -19,7 +19,7 @@
   const choix = { vignettes: new Set(), saisies: {} };
   let etudeMessage = null;
 
-  // --- Mascotte : un petit cœur souriant, dessiné ici (aucune image extérieure) ------------------
+  // --- Mascotte : un petit personnage souriant, dessiné ici (aucune image extérieure) -------------
   // Ses phrases viennent des paramètres (textes.patient.mascotte_*) ; à défaut, ces textes de départ
   // s'affichent [à confirmer par le porteur du projet].
   const BULLES_DEPART = {
@@ -37,10 +37,15 @@
     svg.setAttribute('viewBox', '0 0 120 120');
     svg.setAttribute('class', 'mascotte');
     svg.setAttribute('focusable', 'false');
-    // Deux moitiés de cœur aux couleurs des paramètres (comme le logo d'InnovaCoeur v2), un visage.
-    svg.innerHTML = '<g class="mascotte-corps">'
-      + '<path d="M60 104 C60 104 13 74 13 40 C13 23 26 12 40 12 C50 12 57 18 60 27" fill="var(--turquoise)"/>'
-      + '<path d="M60 104 C60 104 107 74 107 40 C107 23 94 12 80 12 C70 12 63 18 60 27" fill="var(--rose, #ef4d89)"/>'
+    // Forme réglable (textes.patient.mascotte_forme) : « rond » (neutre, réglages vierges) ou « coeur »
+    // (deux moitiés de cœur, comme le logo d'InnovaCoeur v2). Sans réglage : cœur, pour ne rien changer
+    // aux instances existantes. Couleurs des paramètres, même visage.
+    const corps = TP.mascotte_forme === 'rond'
+      ? '<circle cx="60" cy="60" r="46" fill="var(--turquoise)"/>'
+        + '<path d="M60 14 A46 46 0 0 1 60 106 Z" fill="var(--rose, #ef4d89)" opacity=".55"/>'
+      : '<path d="M60 104 C60 104 13 74 13 40 C13 23 26 12 40 12 C50 12 57 18 60 27" fill="var(--turquoise)"/>'
+        + '<path d="M60 104 C60 104 107 74 107 40 C107 23 94 12 80 12 C70 12 63 18 60 27" fill="var(--rose, #ef4d89)"/>';
+    svg.innerHTML = '<g class="mascotte-corps">' + corps
       + '<circle class="oeil" cx="45" cy="50" r="6" fill="#17313a"/><circle class="oeil" cx="75" cy="50" r="6" fill="#17313a"/>'
       + '<circle cx="47" cy="48" r="2" fill="#fff"/><circle cx="77" cy="48" r="2" fill="#fff"/>'
       + '<circle cx="36" cy="64" r="5" fill="#fff" opacity=".35"/><circle cx="84" cy="64" r="5" fill="#fff" opacity=".35"/>'
@@ -250,7 +255,7 @@
         b.addEventListener('click', () => { IC.audience.compter(P, 'contacter-equipe'); ouvrirMessage(e); });
         actions.appendChild(b);
       }
-      actions.appendChild(el('p', { className: 'conseil' }, '👨‍⚕️ ' + (TP.resultat_bouton_cardiologue || 'Parlez-en à votre cardiologue')));
+      actions.appendChild(el('p', { className: 'conseil' }, '👨‍⚕️ ' + (TP.resultat_bouton_cardiologue || 'Parlez-en à votre médecin')));
       carte.appendChild(actions);
       zone.appendChild(carte);
     }

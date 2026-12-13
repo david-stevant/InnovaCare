@@ -131,6 +131,9 @@
     'textes.adressage': 'Messages types › Adressage (libéraux)', 'textes.mentions': 'Page Mentions',
     'textes.site': 'Publication', 'memos': 'Mémos', 'memos.sections': 'Sections des mémos', 'newsletter': 'Newsletter',
     'champs': 'Messages d\'aide des lignes de l\'Excel', 'specialite': 'Identité', 'modules': 'Identité',
+    'specialite.nom': 'Identité › Spécialité', 'specialite.instance': 'Identité › Nom de l\'instance',
+    'modules.interne': 'Identité › Outil interne', 'modules.patient': 'Identité › Outil patient',
+    'modules.professionnel': 'Identité › Outil médecins libéraux', 'modules.plateforme': 'Identité › Plateforme',
     'poles': 'Pôles', 'groupes_pathologies': 'Groupes de pathologies', 'pathologies': 'Pathologies',
     'vignettes': 'Vignettes patient', 'filtres': 'Filtres d\'éligibilité et traitements', 'listes': 'Listes de valeurs',
     'annuaire': 'Annuaire (formats d\'adresse)', 'publication': 'Publication',
@@ -141,6 +144,7 @@
     question_patient: 'Question posée au patient', libelle_patient: 'Libellé patient (traitement)', libelle: 'Libellé',
     aide_patient: 'Aide (patient)', corps: 'corps', objet: 'objet', texte: 'Texte', titre: 'Titre', nom: 'Nom',
     synonymes: 'Synonymes', description: 'Description', avertissement_pro: 'Avertissement de la page des médecins',
+    accroche: 'Accroche', bandeau: 'Bandeau', pied_de_page: 'Pied de page', sous_titre: 'Sous-titre',
   };
 
   /** Chemin dans les réglages → endroit lisible : « Pathologies › CMD › synonymes », « … › corps, ligne 3 ». */
@@ -194,6 +198,8 @@
       const signaler = (raison, m) => problemes.push(ou + ' : ' + raison + ' (« ' + extrait(texte, m.index, m[0].length) + ' »).');
       let m;
       if ((m = /\[interne/i.exec(texte))) signaler('contenu interne', m);
+      // Réglages vierges (nouvelle spécialité) : un texte « [à compléter] » ne doit pas arriver sur le site.
+      if ((m = /\[à compléter\]/i.exec(texte))) signaler('texte encore « [à compléter] »', m);
       if ((m = /\bDECT\b/i.exec(texte)) || (chemin[chemin.length - 1] === 'dect' && (m = { index: 0, 0: texte }))) signaler('le mot « DECT » (les numéros de poste ne sont jamais publiés)', m);
       if (nom) {
         const sansAdresses = texte.replace(nom.adresses, (x) => ' '.repeat(x.length)); // garde les positions

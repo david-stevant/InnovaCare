@@ -98,7 +98,7 @@
 
   const CHAMPS_AFFICHAGE = [
     Object.assign({ id: 'afficher_ecardioscope', libelle: 'Afficher dans l\'outil interne', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude apparaît dans l\'outil des médecins du service.' }, INTERNE),
-    Object.assign({ id: 'afficher_innovaction', libelle: 'Afficher aux médecins libéraux', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est publiée pour les cardiologues libéraux.' }, INTERNE),
+    Object.assign({ id: 'afficher_innovaction', libelle: 'Afficher aux médecins libéraux', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est publiée pour les médecins libéraux.' }, INTERNE),
     Object.assign({ id: 'afficher_innovacteur', libelle: 'Afficher aux patients', bloc: 'Affichage', type: 'oui_non', obligatoire: 'oui', aide: 'Oui = l\'étude est proposée aux patients. Exige une phrase patient et une vignette.' }, INTERNE),
   ];
 
