@@ -220,7 +220,8 @@
         }
       });
     }
-    f.protect('', { selectLockedCells: true, selectUnlockedCells: true, formatColumns: true, formatRows: true, sort: true, autoFilter: true });
+    // Supprimer ou insérer une ligne est permis dans l'Annuaire (ex. retirer un doublon) ; « Nom affiché » reste une formule verrouillée.
+    f.protect('', { selectLockedCells: true, selectUnlockedCells: true, formatColumns: true, formatRows: true, sort: true, autoFilter: true, deleteRows: true, insertRows: true });
     return f;
   }
 
@@ -294,6 +295,14 @@
       f.addConditionalFormatting({
         ref: plage(ligneDe.statut),
         rules: Object.entries(COULEURS_STATUT).map(([statut, argb], i) => ({ type: 'cellIs', operator: 'equal', priority: 1 + i, formulae: ['"' + statut + '"'], style: { fill: fond(argb) } })),
+      });
+    }
+    // Étude close ou terminée : toute la colonne passe en gris (statuts repérés dans la liste des paramètres).
+    const fermes = ((parametres.listes || {}).statut || []).filter((s) => /^(clos|termin)/.test(InnovaCare.normalisation.texteSimple(s)));
+    if (ligneDe.statut && fermes.length) {
+      f.addConditionalFormatting({
+        ref: c1 + '1:' + lettre(derniere) + champs.length,
+        rules: [{ type: 'expression', priority: 1, formulae: ['OR(' + fermes.map((s) => c1 + '$' + ligneDe.statut + '="' + s.replace(/"/g, '""') + '"').join(',') + ')'], style: { fill: fond('FFD9D9D9'), font: { color: { argb: 'FF595959' } } } }],
       });
     }
     if (ligneDe.en_avant) {

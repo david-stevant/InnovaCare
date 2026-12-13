@@ -76,6 +76,7 @@
         for (const c of colonnes) if (colDe[c.id] >= 0 && !N.estVide(ligne[colDe[c.id]])) p[c.id] = N.enTexte(ligne[colDe[c.id]]);
         if (p.nom || p.prenom) {
           if (!p.nom_affiche) p.nom_affiche = ((p.prenom || '') + ' ' + (p.nom || '')).trim();
+          p.ligne = l + 1; // numéro de ligne dans Excel (pour signaler un doublon)
           resultat.annuaire.push(p);
         }
       }
@@ -140,7 +141,17 @@
         valeurs, note: e.note, suspecte: !!(e.note && /d[ée]cal/i.test(e.note)),
       });
     }
-    const annuaire = lu.annuaire.map((p) => Object.assign({}, p));
+    // Études closes puis terminées rangées à droite de leur onglet (ordre de la liste des statuts) ;
+    // les autres gardent leur ordre. Seul l'ordre des colonnes change, jamais les valeurs.
+    const statuts = ((parametres.listes || {}).statut || []).map(N.texteSimple);
+    const rang = (fiche) => {
+      const s = N.texteSimple(fiche.valeurs.statut);
+      return /^(clos|termin)/.test(s) ? 1 + statuts.indexOf(s) : 0;
+    };
+    for (const pole of Object.keys(fichesParPole)) {
+      fichesParPole[pole] = fichesParPole[pole].map((f, i) => [f, i]).sort((a, b) => (rang(a[0]) - rang(b[0])) || (a[1] - b[1])).map(([f]) => f);
+    }
+    const annuaire = lu.annuaire.map((p) => { const c = Object.assign({}, p); delete c.ligne; return c; });
     const contenu = { fichesParPole, annuaire };
     if (lu.rapport) contenu.rapport = lu.rapport;
     return { contenu, signalements };

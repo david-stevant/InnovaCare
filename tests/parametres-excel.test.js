@@ -213,3 +213,43 @@ test('règle 3 : pas de faux positif sur les mots accentués (« échu », « d�
   for (const t of ['Paiement à terme échu', 'Un statut déchu', 'Fichu temps']) assert.equal(avec(t), 0, t);
   for (const t of ['Suivi au ' + sigle.toUpperCase(), '(' + sigle.toUpperCase() + ')', sigle.toUpperCase() + '.', sigle + '-Ville']) assert.equal(avec(t), 1, t);
 });
+
+// --- Retours du 13/12 : études closes grisées et rangées à droite, annuaire --------------------
+
+test('Excel : colonne grisée pour une étude close ou terminée ; suppression de lignes permise dans l\'Annuaire', async () => {
+  const classeur = new ExcelJS.Workbook();
+  await classeur.xlsx.load(await ecrire(PARAM, contenuFictif()));
+  const regles = classeur.getWorksheet(PARAM.poles[0].nom).conditionalFormattings.flatMap((c) => c.rules.map((r) => Object.assign({ ref: c.ref }, r)));
+  const grise = regles.find((r) => r.type === 'expression' && /clos/.test(r.formulae[0]) && /termin/.test(r.formulae[0]));
+  assert.ok(grise, 'règle grise présente');
+  assert.match(grise.ref, /^C1:/);
+  const annuaire = classeur.getWorksheet('Annuaire');
+  assert.equal(annuaire.sheetProtection.sheet, true, 'l\'onglet reste protégé');
+  assert.equal(annuaire.sheetProtection.deleteRows, true, 'supprimer une ligne est permis');
+  assert.equal(annuaire.sheetProtection.insertRows, true, 'insérer une ligne est permis');
+  assert.notEqual((annuaire.getCell('I2').protection || {}).locked, false, '« Nom affiché » (formule) reste verrouillé');
+});
+
+test('« Enregistrer dans l\'Excel » : études closes puis terminées rangées à droite, ordre stable, valeurs intactes', async () => {
+  const fiches = ['A-OUVERTE', 'B-TERMINEE', 'C-CLOSE', 'D-OUVERTE'].map((nom) => ({ valeurs: { nom, statut: nom.includes('TERMINEE') ? 'terminé' : nom.includes('CLOSE') ? 'clos aux inclusions (suivi)' : 'ouvert', thematique: 'thème ' + nom } }));
+  const tampon = await ecrire(PARAM, { fichesParPole: { [PARAM.poles[0].id]: fiches }, annuaire: [] });
+  const lu = IC.lecture.lireGabarit(await grillesDe(tampon), PARAM);
+  const { contenu } = IC.lecture.versContenu(lu, PARAM);
+  const ranges = contenu.fichesParPole[PARAM.poles[0].id];
+  assert.deepEqual(ranges.map((f) => f.valeurs.nom), ['A-OUVERTE', 'D-OUVERTE', 'C-CLOSE', 'B-TERMINEE']);
+  assert.equal(ranges[3].valeurs.thematique, 'thème B-TERMINEE');
+});
+
+test('annuaire : doublons signalés (accents, majuscules, « Dr NOM » sans prénom), homonymes distincts non signalés', () => {
+  const D = IC.publication.doublonsAnnuaire;
+  const msg = D([
+    { prenom: 'Julien', nom: 'FICTIF', nom_affiche: 'Julien FICTIF', ligne: 4 },
+    { prenom: '', nom: 'Dr Fictif', nom_affiche: 'Dr Fictif', ligne: 17 },
+    { prenom: 'Hélène', nom: 'EXEMPLE', nom_affiche: 'Hélène EXEMPLE', ligne: 5 },
+    { prenom: 'helene', nom: 'Exemple', nom_affiche: 'helene Exemple', ligne: 9 },
+    { prenom: 'Paul', nom: 'HOMONYME', ligne: 6 }, { prenom: 'Pierre', nom: 'HOMONYME', ligne: 7 },
+  ]);
+  assert.equal(msg.length, 2);
+  assert.match(msg[0], /« Julien FICTIF » \(ligne 4\) et « Dr Fictif » \(ligne 17\)/);
+  assert.match(msg[1], /ligne 5.*ligne 9/);
+});

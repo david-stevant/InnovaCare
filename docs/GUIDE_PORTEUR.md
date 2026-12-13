@@ -189,6 +189,20 @@ Je n'ai plus besoin d'intervenir pour ces changements.
   (et son adresse dans « MSSanté » si elle ne suit pas le format habituel).
 - **Ajouter une étude** : première colonne libre de l'onglet du pôle (voir l'onglet Lisez-moi).
 
+- **Retirer une personne de l'annuaire** (par exemple un doublon) : clic droit sur le numéro de la ligne →
+  « Supprimer » (permis depuis le 13/12, après un « Enregistrer dans l'Excel ») ; ou, plus simplement,
+  sélectionner ses cases et appuyer sur **Suppr** : une ligne vide est ignorée. Puis rechoisir la bonne
+  personne dans les études qui pointaient vers elle (le Publieur les signale). Le Publieur et l'outil
+  interne (onglet Mémos → « À compléter ») signalent les personnes en double.
+- **Une étude se termine** : changer seulement sa ligne « Statut » (« clos aux inclusions (suivi) » ou
+  « terminé »). Toute la colonne se grise aussitôt ; elle n'est plus proposée ni publiée. Au prochain
+  « Enregistrer dans l'Excel » (outil Paramètres), elle est rangée à droite de son onglet. Il n'y a plus
+  d'onglet « études terminées » : une étude reste dans son pôle (cahier des charges, § 5).
+- **Le « Rapport de migration » n'est pas revérifié** : c'est une liste de tâches écrite une seule fois,
+  au moment de la migration. Cocher « Fait ? » au fur et à mesure, puis **supprimer l'onglet** quand tout
+  est traité. Les contrôles refaits à chaque ouverture sont dans le Publieur, l'onglet Mémos de l'outil
+  interne (« À compléter ») et le ticket de newsletter (« Contrôles »).
+
 ## 9. Ce qui est publié, et ce qui ne l'est jamais
 
 - **Publié** (fichier `site/donnees/protocoles.json`, visible par tous) : les études affichées aux
