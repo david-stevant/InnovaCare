@@ -6,13 +6,22 @@
 <title>Diagnostic du poste — InnovaCare</title>
 <!--@inclure outils-src/bibliotheques/dm-sans/dm-sans-latin.woff2 "DM Sans"-->
 <!--@inclure outils-src/style-commun.css-->
+<style>
+  #chemin-fichier, #chemin-dossier { max-width: none; }
+  .essai { border: 1px solid var(--trait); border-radius: 10px; padding: 10px 14px; margin: 10px 0 16px; background: var(--fond); }
+  .essai h3 { margin: 0 0 4px; }
+  .essai a.bouton-lien { display: inline-block; font-weight: 700; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--turquoise-fonce); color: var(--turquoise-fonce); background: #fff; text-decoration: none; }
+  .essai a.bouton-lien[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .essai select { font: inherit; font-size: 15px; padding: 6px 8px; border: 1px solid var(--trait); border-radius: 6px; max-width: 100%; }
+  .essai code { font-size: 13px; overflow-wrap: anywhere; color: var(--encre-douce); }
+</style>
 </head>
 <body>
 <div class="page">
 
   <header class="entete">
     <h1>Diagnostic du poste</h1>
-    <p>Quatre vérifications, deux minutes. Rien n'est installé, aucune donnée personnelle n'est lue ni envoyée.</p>
+    <p>Quelques vérifications, cinq minutes. Rien n'est installé, aucune donnée personnelle n'est lue ni envoyée.</p>
   </header>
 
   <section class="carte" aria-labelledby="titre-navigateur">
@@ -50,9 +59,24 @@
     <ul class="resultats" id="liste-fichier" aria-live="polite"></ul>
   </section>
 
+  <section class="carte" aria-labelledby="titre-liens">
+    <h2 id="titre-liens"><span class="numero">4</span>Liens vers le disque partagé (Espace ARC)</h2>
+    <p>Vérifie ce que fait le navigateur quand on clique sur un lien vers un fichier ou un dossier du disque partagé.
+       <strong>Prenez un fichier sans aucune donnée patient</strong> (par exemple un protocole, ou un fichier de test créé pour l'occasion).
+       Les chemins ne sont <strong>pas</strong> recopiés dans le compte rendu : seuls le type de chemin et vos réponses le sont.</p>
+    <p class="note">Pour obtenir un chemin : dans l'Explorateur Windows, clic droit sur le fichier (ou le dossier)
+       → « Copier en tant que chemin d'accès » (ou Maj + clic droit), puis collez-le ci-dessous.</p>
+    <label for="chemin-fichier">Chemin d'un <strong>fichier Excel</strong> sans donnée patient</label>
+    <input type="text" id="chemin-fichier" spellcheck="false" placeholder="S:\Recherche\…\test.xlsx">
+    <div id="tests-fichier"></div>
+    <label for="chemin-dossier">Chemin d'un <strong>dossier</strong></label>
+    <input type="text" id="chemin-dossier" spellcheck="false" placeholder="S:\Recherche\…">
+    <div id="tests-dossier"></div>
+  </section>
+
   <section class="carte" aria-labelledby="titre-compte-rendu">
-    <h2 id="titre-compte-rendu"><span class="numero">4</span>Compte rendu à transmettre</h2>
-    <p>Une fois les étapes 2 et 3 faites, copiez ce texte et collez-le dans la conversation avec Claude.
+    <h2 id="titre-compte-rendu"><span class="numero">5</span>Compte rendu à transmettre</h2>
+    <p>Une fois les étapes 2 à 4 faites, copiez ce texte et collez-le dans la conversation avec Claude.
        Il ne contient ni nom, ni nom de fichier, ni mot de passe.</p>
     <div class="rangee">
       <button type="button" id="bouton-copier">Copier le compte rendu</button>
@@ -65,6 +89,7 @@
   <footer class="pied-outil" data-version="@@VERSION_OUTIL@@">Diagnostic du poste — version @@VERSION_OUTIL@@</footer>
 
 </div>
+<!--@inclure src/liens.js-->
 <!--@inclure outils-src/diagnostic.js-->
 </body>
 </html>

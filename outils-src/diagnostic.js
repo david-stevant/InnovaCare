@@ -4,12 +4,15 @@
 // Répond à deux questions posées en début de phase 1 :
 //   1. Ce poste peut-il joindre GitHub (pour publier en un clic) ?
 //   2. Le navigateur retient-il un fichier choisi d'une session à l'autre ?
+// Et, depuis le 14/12 (étape 0 de l'Espace ARC) :
+//   3. Que se passe-t-il quand on clique sur un lien vers un fichier ou un dossier du disque partagé ?
+//      Le navigateur ne peut pas le savoir lui-même : c'est la personne qui teste qui le dit.
 // Rien n'est envoyé ni écrit sur GitHub ; aucun nom de fichier n'est conservé.
 // =============================================================================
 (function () {
   'use strict';
 
-  const VERSION = '1.0';
+  const VERSION = '1.1';
   const DELAI_MAX_MS = 12000; // au-delà de 12 secondes sans réponse, on considère l'accès bloqué
   const CLE_OUVERTURES = 'innovacare-diagnostic-ouvertures';
   const CLE_MEMORISATION = 'innovacare-diagnostic-memorise-a-ouverture';
@@ -20,6 +23,7 @@
     navigateur: [], // lignes { verdict, texte }
     reseau: [],
     fichier: [],
+    liens: {},      // réponse choisie pour chaque essai de lien : { idEssai: valeur }
     copie: 'non testée',
     numeroOuverture: null,
   };
@@ -56,7 +60,8 @@
       .concat(bloc('1. NAVIGATEUR', etat.navigateur), [''])
       .concat(bloc('2. ACCÈS À GITHUB', etat.reseau), [''])
       .concat(bloc('3. MÉMORISATION D\'UN FICHIER', etat.fichier), [''])
-      .concat(['4. COPIE AUTOMATIQUE DANS LE PRESSE-PAPIERS : ' + etat.copie])
+      .concat(compteRenduLiens(), [''])
+      .concat(['5. COPIE AUTOMATIQUE DANS LE PRESSE-PAPIERS : ' + etat.copie])
       .join('\n');
   }
 
@@ -355,7 +360,102 @@
     rafraichir();
   }
 
-  // --- 4. Copie du compte rendu --------------------------------------------------
+  // --- 4. Liens vers le disque partagé (étape 0 de l'Espace ARC) ---------------------
+
+  const L = window.InnovaCare.liens;
+  const R = {
+    excel: 'ouvert dans Excel', excel_protege: 'ouvert dans Excel, en lecture seule ou « Mode protégé »',
+    question: 'une question (« Ouvrir Excel ? » ou autre) puis ouverture', telecharge: 'téléchargé (copie dans Téléchargements)',
+    navigateur: 'affiché dans le navigateur', explorateur: 'ouvert dans l\'Explorateur Windows',
+    colle_ok: 'copié, puis collé dans l\'Explorateur : ouverture réussie', colle_echec: 'copié, mais le collage dans l\'Explorateur ne marche pas',
+    bloque: 'message d\'erreur ou de sécurité (bloqué)', rien: 'rien ne s\'est passé', autre: 'autre (je précise dans la conversation)',
+  };
+  // Chaque essai : sur quel chemin, comment le lien est fabriqué, et les réponses possibles.
+  const ESSAIS = [
+    { id: 'fichier_lien', cible: 'fichier', titre: 'A. Lien simple vers le fichier', fabriquer: L.versUrlFichier, nouvelOnglet: true,
+      consigne: 'Cliquez, puis regardez : le fichier s\'ouvre-t-il dans Excel, est-il téléchargé (barre ou icône des téléchargements), ou s\'affiche-t-il dans le navigateur ?',
+      reponses: ['excel', 'excel_protege', 'telecharge', 'navigateur', 'bloque', 'rien', 'autre'] },
+    { id: 'fichier_office', cible: 'fichier', titre: 'B. Lien « ouvrir dans Excel »', fabriquer: L.lienOffice, nouvelOnglet: false,
+      consigne: 'Ce lien demande à Excel d\'ouvrir lui-même le fichier, sans passer par le navigateur. Une question « Ouvrir Excel ? » peut apparaître : acceptez.',
+      reponses: ['excel', 'excel_protege', 'question', 'telecharge', 'bloque', 'rien', 'autre'] },
+    { id: 'fichier_copie', cible: 'fichier', titre: 'C. Copier le chemin du fichier', copier: true,
+      consigne: 'Cliquez, puis ouvrez l\'Explorateur Windows (touches Windows + E), cliquez dans la barre d\'adresse en haut, Ctrl + V, puis Entrée.',
+      reponses: ['colle_ok', 'colle_echec', 'autre'] },
+    { id: 'dossier_lien', cible: 'dossier', titre: 'D. Lien simple vers le dossier', fabriquer: L.versUrlFichier, nouvelOnglet: true,
+      consigne: 'Cliquez : le dossier s\'ouvre-t-il dans l\'Explorateur, ou sa liste de fichiers s\'affiche-t-elle dans le navigateur ?',
+      reponses: ['explorateur', 'navigateur', 'bloque', 'rien', 'autre'] },
+    { id: 'dossier_copie', cible: 'dossier', titre: 'E. Copier le chemin du dossier', copier: true,
+      consigne: 'Même geste que C : Windows + E, barre d\'adresse, Ctrl + V, Entrée.',
+      reponses: ['colle_ok', 'colle_echec', 'autre'] },
+  ];
+  const cheminDe = (cible) => element('chemin-' + cible).value;
+
+  function dessinerEssais() {
+    for (const cible of ['fichier', 'dossier']) {
+      const zone = element('tests-' + cible);
+      for (const essai of ESSAIS.filter((e) => e.cible === cible)) {
+        const bloc = document.createElement('div');
+        bloc.className = 'essai';
+        const titre = document.createElement('h3'); titre.textContent = essai.titre;
+        const consigne = document.createElement('p'); consigne.className = 'note'; consigne.textContent = essai.consigne;
+        const rangee = document.createElement('div'); rangee.className = 'rangee';
+        let action;
+        if (essai.copier) {
+          action = document.createElement('button'); action.type = 'button'; action.className = 'secondaire'; action.textContent = 'Copier le chemin';
+          action.addEventListener('click', async () => {
+            const c = L.nettoyer(cheminDe(cible));
+            if (!c) return;
+            try { await navigator.clipboard.writeText(c); action.textContent = 'Copié ✔'; } catch (e) { action.textContent = 'Copie refusée : sélectionnez le chemin et faites Ctrl + C'; }
+            setTimeout(() => { action.textContent = 'Copier le chemin'; }, 2500);
+          });
+        } else {
+          action = document.createElement('a'); action.className = 'bouton-lien'; action.textContent = 'Cliquer sur le lien';
+          action.id = 'lien-' + essai.id;
+          if (essai.nouvelOnglet) { action.target = '_blank'; action.rel = 'noopener'; }
+        }
+        const adresse = document.createElement('code'); adresse.id = 'adresse-' + essai.id;
+        const choix = document.createElement('select'); choix.setAttribute('aria-label', 'Résultat de l\'essai ' + essai.titre);
+        const vide = document.createElement('option'); vide.value = ''; vide.textContent = 'Qu\'est-ce qui s\'est passé ?';
+        choix.appendChild(vide);
+        for (const r of essai.reponses) { const o = document.createElement('option'); o.value = r; o.textContent = R[r]; choix.appendChild(o); }
+        choix.addEventListener('change', () => { if (choix.value) etat.liens[essai.id] = choix.value; else delete etat.liens[essai.id]; rafraichir(); });
+        rangee.append(action, choix);
+        bloc.append(titre, consigne, rangee, adresse);
+        zone.appendChild(bloc);
+      }
+      element('chemin-' + cible).addEventListener('input', majLiens);
+    }
+    majLiens();
+  }
+
+  /** Met à jour les adresses des liens quand un chemin est collé. */
+  function majLiens() {
+    for (const essai of ESSAIS.filter((e) => !e.copier)) {
+      const chemin = cheminDe(essai.cible);
+      const url = L.nettoyer(chemin) ? essai.fabriquer(chemin) : null;
+      const lien = element('lien-' + essai.id);
+      if (url) { lien.href = url; lien.removeAttribute('aria-disabled'); } else { lien.removeAttribute('href'); lien.setAttribute('aria-disabled', 'true'); }
+      element('adresse-' + essai.id).textContent = url ? 'Adresse utilisée : ' + url
+        : (L.nettoyer(chemin) ? (essai.id === 'fichier_office' ? 'Pas un fichier Office (.xlsx, .docx…) : essai impossible.' : 'Chemin non reconnu : il doit commencer par une lettre (S:\\) ou par \\\\serveur.') : '');
+    }
+    rafraichir();
+  }
+
+  /** Bloc du compte rendu : type de chemin et réponses, JAMAIS le chemin lui-même (il peut contenir des noms). */
+  function compteRenduLiens() {
+    const lignes = ['4. LIENS VERS LE DISQUE PARTAGÉ'];
+    const decrire = (cible) => {
+      const c = element('chemin-' + cible) ? cheminDe(cible) : '';
+      if (!L.nettoyer(c)) return 'non renseigné';
+      const type = { lecteur: 'lettre de lecteur', reseau: 'chemin réseau \\\\serveur', web: 'adresse web' }[L.typeDeChemin(c)] || 'non reconnu';
+      return type + (cible === 'fichier' ? ', extension .' + (L.extension(c) || '?') : '');
+    };
+    lignes.push('  Fichier : ' + decrire('fichier'), '  Dossier : ' + decrire('dossier'));
+    for (const essai of ESSAIS) lignes.push('  ' + essai.titre + ' : ' + (etat.liens[essai.id] ? R[etat.liens[essai.id]] : '(non fait)'));
+    return lignes;
+  }
+
+  // --- 5. Copie du compte rendu --------------------------------------------------
 
   async function copierLeCompteRendu() {
     const zone = element('compte-rendu');
@@ -378,6 +478,7 @@
 
   async function demarrer() {
     examinerLeNavigateur();
+    dessinerEssais();
     element('bouton-reseau').addEventListener('click', testerLeReseau);
     element('bouton-choisir').addEventListener('click', choisirUnFichier);
     element('bouton-recharger').addEventListener('click', rechargerLeFichier);

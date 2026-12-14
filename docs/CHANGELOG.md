@@ -2,6 +2,19 @@
 
 Les changements sont décrits en langage simple, du plus récent au plus ancien.
 
+## Version 1.0.1 — 14 décembre 2026 — Espace ARC, étape 0 : test des liens
+
+- **Outil Diagnostic**, nouvelle section 4 « Liens vers le disque partagé ». Sur un poste du service, on
+  colle le chemin d'un fichier Excel **sans donnée patient** et celui d'un dossier, puis on essaie :
+  - un lien simple ;
+  - un lien « ouvrir dans Excel » ;
+  - le bouton « Copier le chemin ».
+
+  Pour chaque essai, on indique ce qui s'est passé. Le compte rendu ne recopie **jamais** les chemins :
+  seulement leur type et les réponses. Ce résultat décidera des boutons de l'Espace ARC.
+- Code partagé `src/liens.js` (chemin Windows → lien), réutilisé ensuite par l'outil interne.
+- **Tests** : 177 tests.
+
 ## Version 1.0.0 — 13 décembre 2026 — Phase 6 : duplication pour une autre spécialité
 
 Fin de la feuille de route (phases 1 à 6).
