@@ -8,8 +8,16 @@ l'**outil Paramètres**, puis « Enregistrer dans l'Excel », puis **Publieur** 
 
 ## En attente
 
-- [ ] **Dépôt modèle** (après fusion de la phase 6) : github.com → dépôt InnovaCare → Settings → General →
-      cocher **« Template repository »** (guide, § 15). Puis relire `docs/TUTORIEL_NOUVELLE_SPECIALITE.md`.
+- [ ] **Test des liens (Espace ARC, étape 0)**, après fusion : retélécharger `Diagnostic.html`, l'ouvrir
+      **sur un poste du service** dans le navigateur habituel, faire la section 4 (avec un fichier **sans donnée
+      patient**), puis copier le compte rendu (section 5) dans la conversation.
+- [ ] **Mots de passe des sites fournisseurs** (aujourd'hui dans un Excel ordinaire) :
+      - en attendant mieux, chiffrer ce fichier avec un mot de passe : Excel → Fichier → Informations →
+        Protéger le classeur → **Chiffrer avec mot de passe** ;
+      - le ranger dans un dossier accessible aux seuls ARC ;
+      - demander à la DSI une solution validée (gestionnaire de mots de passe) `[à confirmer avec la DSI]`.
+      Ce fichier n'entrera jamais dans InnovaCoeur.
+- [ ] Relire `docs/TUTORIEL_NOUVELLE_SPECIALITE.md`.
 - [ ] **Annuaire** : vider ou supprimer les lignes en double (Dr PLESSIS, Dr JACOBI), puis, une fois les
       corrections faites, **supprimer l'onglet « Rapport de migration »**.
 - [ ] **Grosse vérification de l'Excel** : outil interne → Catalogue → vue Tableau, statut « Tous », case
@@ -34,6 +42,8 @@ l'**outil Paramètres**, puis « Enregistrer dans l'Excel », puis **Publieur** 
 - [ ] Avant de rendre le site non discret : avis de la DRCI, information du DPO.
 
 ## Fait
+
+- [x] Dépôt modèle : « Template repository » coché (vérifié le 14/12).
 
 - [x] Libellés des entrées de l'accueil (« Je suis cardiologue libéral », « … médecin/ARC du service »).
 - [x] Mesure d'audience : code GoatCounter saisi, rubrique « Mesure d'audience » des Mentions mise à jour.
